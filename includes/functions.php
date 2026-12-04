@@ -1,15 +1,47 @@
-<?php 
-    // Functions can require variables to function. 
-    // These are called parameters, and are setup in the brackets of the function
-    // They will only be usable within the scope of the function, i.e. between the curly brackets
-    function sum($num1, $num2){
-        $sum = $num1+$num2;
-        echo "<p>The sum is {$sum}.</p>";
+<?php
+
+functions loadUsers($conn){
+
+    $sql = "SELECT * FROM user;";
+    $stmt = mysqli_stmt_init($conn);
+
+    //handle possible errors
+
+    if(!mysqli_stmt_prepare($stmt, $sql));{
+        header("location: ../users.php");
+        exit();
+
     }
 
-    // When a function needs to provide a result to the code where it is being called, we use the return keyword
-    function full_name($first_name, $last_name){
-        return "{$first_name} {$last_name}";
+    mysqli_stmt_execute($stmt);
+
+    $result = mysqli_stmt_get_result($stmt);
+    mysqli_stmt_close($stmt);
+
+    return $result;
+}
+
+
+functions loadUsers($conn, $userId){
+        $sql = "SELECT * FROM user WHERE user_id = ?";
+        $stmt = mysqli_stmt_init($conn);
+        
+  }
+
+  if(!mysqli_stmt_prepare($stmt, $sql));{
+        header("location: ../users.php");
+        exit();
+
     }
+
+    mysqli_stmt_bind_param($stmt, "s", $userid);
+    mysqli_stmt_execute($stmt);
+
+    if($row = mysqli_fetch_assoc($result))
+        return $row;
+    else
+        return false;
+    
+
 
 ?>

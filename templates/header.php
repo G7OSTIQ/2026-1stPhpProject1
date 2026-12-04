@@ -59,3 +59,8 @@
     </dialog>
   </div>
 </nav>
+
+
+<?php
+$serverRoot = $_SERVER 
+?>
