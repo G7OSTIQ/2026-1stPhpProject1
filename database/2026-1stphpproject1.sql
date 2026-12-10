@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 02, 2026 at 05:57 PM
+-- Generation Time: Nov 29, 2026 at 09:13 AM
 -- Server version: 10.11.19-MariaDB
--- PHP Version: 8.5.13
+-- PHP Version: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -32,6 +32,16 @@ CREATE TABLE `interest` (
   `name` varchar(50) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `interest`
+--
+
+INSERT INTO `interest` (`id`, `name`) VALUES
+(2, 'coding'),
+(1, 'gaming'),
+(3, 'hardware'),
+(4, 'internet of things');
+
 -- --------------------------------------------------------
 
 --
@@ -50,6 +60,15 @@ CREATE TABLE `user` (
   `userTypeId` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `user`
+--
+
+INSERT INTO `user` (`id`, `username`, `firstName`, `lastName`, `dob`, `email`, `password`, `profilePicture`, `userTypeId`) VALUES
+(1, 'joeborg', 'Joe', 'Borg', '1985-05-06', 'joeborg@gmail.com', 'abc!joeborg!123', NULL, 1),
+(3, 'janedoe', 'Jane', 'Doe', NULL, 'janedoe@gmail.com', 'hellothisisjane', NULL, 2),
+(4, 'johnsmith', 'John', 'Smith', '1999-01-08', 'notjoeborg@gmail.com', 'notjoeborg', NULL, 2);
+
 -- --------------------------------------------------------
 
 --
@@ -58,8 +77,8 @@ CREATE TABLE `user` (
 
 CREATE TABLE `userinterest` (
   `id` int(11) NOT NULL,
-  `userid` int(11) NOT NULL,
-  `interestid` int(11) NOT NULL
+  `userId` int(11) NOT NULL,
+  `interestId` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
@@ -74,6 +93,14 @@ CREATE TABLE `usertype` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Dumping data for table `usertype`
+--
+
+INSERT INTO `usertype` (`id`, `name`) VALUES
+(1, 'admin'),
+(2, 'user');
+
+--
 -- Indexes for dumped tables
 --
 
@@ -82,31 +109,31 @@ CREATE TABLE `usertype` (
 --
 ALTER TABLE `interest`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
+  ADD UNIQUE KEY `interest_name_unique` (`name`);
 
 --
 -- Indexes for table `user`
 --
 ALTER TABLE `user`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `username` (`username`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD KEY `fk_user_usertype` (`userTypeId`);
+  ADD UNIQUE KEY `user_email_unique` (`email`),
+  ADD UNIQUE KEY `user_username_unique` (`username`),
+  ADD KEY `userTypeId` (`userTypeId`);
 
 --
 -- Indexes for table `userinterest`
 --
 ALTER TABLE `userinterest`
   ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_userinterest_interest` (`interestid`),
-  ADD KEY `fk_userinterest_user` (`userid`);
+  ADD KEY `interestId` (`interestId`),
+  ADD KEY `userId` (`userId`);
 
 --
 -- Indexes for table `usertype`
 --
 ALTER TABLE `usertype`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `name` (`name`);
+  ADD UNIQUE KEY `usertype_name_unique` (`name`);
 
 --
 -- AUTO_INCREMENT for dumped tables
@@ -116,13 +143,13 @@ ALTER TABLE `usertype`
 -- AUTO_INCREMENT for table `interest`
 --
 ALTER TABLE `interest`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `userinterest`
@@ -134,7 +161,7 @@ ALTER TABLE `userinterest`
 -- AUTO_INCREMENT for table `usertype`
 --
 ALTER TABLE `usertype`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Constraints for dumped tables
@@ -144,14 +171,14 @@ ALTER TABLE `usertype`
 -- Constraints for table `user`
 --
 ALTER TABLE `user`
-  ADD CONSTRAINT `fk_user_usertype` FOREIGN KEY (`userTypeId`) REFERENCES `usertype` (`id`) ON UPDATE CASCADE;
+  ADD CONSTRAINT `user_ibfk_1` FOREIGN KEY (`userTypeId`) REFERENCES `usertype` (`id`) ON UPDATE CASCADE;
 
 --
 -- Constraints for table `userinterest`
 --
 ALTER TABLE `userinterest`
-  ADD CONSTRAINT `fk_userinterest_interest` FOREIGN KEY (`interestid`) REFERENCES `interest` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
-  ADD CONSTRAINT `fk_userinterest_user` FOREIGN KEY (`userid`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
+  ADD CONSTRAINT `userinterest_ibfk_1` FOREIGN KEY (`interestId`) REFERENCES `interest` (`id`) ON DELETE CASCADE ON UPDATE CASCADE,
+  ADD CONSTRAINT `userinterest_ibfk_2` FOREIGN KEY (`userId`) REFERENCES `user` (`id`) ON DELETE CASCADE ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

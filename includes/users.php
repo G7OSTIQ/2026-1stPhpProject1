@@ -1,12 +1,11 @@
-<?php include "templates/header.php"; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/templates/header.php"; ?>
 
-<div class="container">
+<div class="container mt-5">
+    <h2 class="mb-4">Users</h2>
     <div class="row">
-        <div call = "col">
-            <?php include 'includes/users/users.php'; ?>
-        </div>
+        <?php include $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/includes/users/users.php"; ?>
     </div>
 </div>
 
 
-<?php include "templates/footer.php"; ?>
+<?php include $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/templates/footer.php"; ?>

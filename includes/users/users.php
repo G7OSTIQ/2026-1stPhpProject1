@@ -1,6 +1,7 @@
 <?php
 
-require = $_SERVER['DOCUMENT_ROOT']
+require_once $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/includes/dbh.php";
+require_once $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/includes/functions.php";
 
 //require_once "./dbh.php";
 //require_once "../functions.php";
@@ -11,26 +12,22 @@ $users = loadUsers($conn);
 
 while($row = mysqli_fetch_assoc($users)){
 
-    print_r($row);
     $userId = $row["id"];
     $username = $row["username"];
-    $firstName = $row["firstname"];
-    $lastname = $row["lastname"];
+    $firstName = $row["firstName"];
+    $lastName = $row["lastName"];
     $dob = $row["dob"];
     $email = $row["email"];
-    $password = $row["password"];
     $profilePicture = $row["profilePicture"];
-    $userTypeid = $row["userTypeid"];
+    $userTypeId = $row["userTypeId"];
 
     //echo "<div><h3>"{$username}</h3></div>
 
 
-    echo
-
-    <?php include "templates/userCard.php"; ?>
+    include $_SERVER['DOCUMENT_ROOT'] . "/2026-1stPhpProject1/templates/userCard.php";
 
 
-    
+
 
     //hwmake a form for users
  }

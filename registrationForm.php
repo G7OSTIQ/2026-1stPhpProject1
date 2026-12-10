@@ -1,6 +1,46 @@
+<?php
+
+require_once 'includes/dbh.php';
+require_once 'includes/functions.php';
+
+$error = "";
+
+// this only runs when the Submit button is pressed
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+
+    $username = $_POST["username"];
+    $firstName = $_POST["name"];
+    $lastName = $_POST["surname"];
+    $dob = $_POST["date"];
+    $email = $_POST["email"];
+    $password = $_POST["password"];
+    $confirmPassword = $_POST["conformpassword"];
+
+    if($username == "" || $firstName == "" || $lastName == "" || $email == "" || $password == ""){
+        $error = "Please fill in all the fields.";
+    }
+    else if($password != $confirmPassword){
+        $error = "The passwords do not match.";
+    }
+    else{
+        try{
+            registerUser($conn, $username, $firstName, $lastName, $dob, $email, $password);
+
+            // go to the users page to see the new user
+            header("location: includes/users.php");
+            exit();
+        }
+        catch(mysqli_sql_exception $e){
+            $error = "That username or email is already taken.";
+        }
+    }
+}
+
+?>
+
 <?php include 'templates/header.php'; ?>
 
-<form action="registrationForm" method="POST">
+<form action="registrationForm.php" method="POST">
     <div class="container border border-warning rounded-5 mt-8">
         <div class="row my-5">
             <div class="col d-flex justify-content-center">
@@ -38,7 +78,7 @@
                 <label for="input-dateofdate" class="form-label">Date of Birth:</label>
             </div>
             <div class="col-9">
-                 <input type="date" id="input-name" name="date" class=form-control rounded-3>
+                 <input type="date" id="input-dateofdate" name="date" class="form-control rounded-3">
             </div>
         </div>
         <div class="row m-3">
