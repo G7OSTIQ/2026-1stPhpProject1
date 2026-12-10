@@ -4,8 +4,6 @@ require_once 'includes/dbh.php';
 require_once 'includes/functions.php';
 
 $error = "";
-
-// this only runs when the Submit button is pressed
 if($_SERVER["REQUEST_METHOD"] == "POST"){
 
     $username = $_POST["username"];
@@ -23,16 +21,10 @@ if($_SERVER["REQUEST_METHOD"] == "POST"){
         $error = "The passwords do not match.";
     }
     else{
-        try{
-            registerUser($conn, $username, $firstName, $lastName, $dob, $email, $password);
+        registerUser($conn, $username, $firstName, $lastName, $dob, $email, $password);
 
-            // go to the users page to see the new user
-            header("location: includes/users.php");
-            exit();
-        }
-        catch(mysqli_sql_exception $e){
-            $error = "That username or email is already taken.";
-        }
+        header("location: includes/users.php");
+        exit();
     }
 }
 

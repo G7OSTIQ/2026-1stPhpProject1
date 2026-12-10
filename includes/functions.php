@@ -59,6 +59,9 @@ function registerUser($conn, $username, $firstName, $lastName, $dob, $email, $pa
         $dob = null;
     }
 
+    mysqli_stmt_bind_param($stmt, "ssssss", $username, $firstName, $lastName, $dob, $email, $password);
+    mysqli_stmt_close($stmt);
+
     return true;
 }
 
