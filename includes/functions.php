@@ -55,17 +55,9 @@ function registerUser($conn, $username, $firstName, $lastName, $dob, $email, $pa
         return false;
     }
 
-    // if no date was picked, save it as NULL
     if($dob == ""){
         $dob = null;
     }
-
-    // never save the real password, save a hashed one
-    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
-
-    mysqli_stmt_bind_param($stmt, "ssssss", $username, $firstName, $lastName, $dob, $email, $hashedPassword);
-    mysqli_stmt_execute($stmt);
-    mysqli_stmt_close($stmt);
 
     return true;
 }
